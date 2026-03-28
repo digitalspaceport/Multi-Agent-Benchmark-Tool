@@ -21,14 +21,14 @@ A lightweight, asynchronous benchmark to emulate multiple autonomous “Hermes-s
 ## Key metrics
 
 - TTFT: time from request start until the first streamed event (content or tool-calls).
-- TPOT: time per output token, computed as $(T_{\mathrm{total}} - T_{\mathrm{TTFT}}) / \mathrm{completion\_tokens}$.
-- Prefill throughput: $\mathrm{prefill\_tokens} / T_{\mathrm{wall}}$.
-- Decode throughput: $\mathrm{completion\_tokens} / T_{\mathrm{wall}}$.
-- Requests per second (RPS): $\mathrm{completed\_requests} / T_{\mathrm{wall}}$.
+- TPOT: time per output token, computed as `((T_total - T_TTFT) / completion_tokens)`.
+- Prefill throughput: `prefill_tokens / T_wall`.
+- Decode throughput: `completion_tokens / T_wall`.
+- Requests per second (RPS): `completed_requests / T_wall`.
 
 Note on pacing and achieved RPS:
-- With $N$ agents, per-agent pacing interval $\Delta = 1/\lambda$ and average service time $S$, achieved per-agent throughput is approximately $1/(S+\Delta)$, so aggregate RPS is $\approx \frac{N}{S+\Delta}$.
-- This benchmark reports achieved RPS; set `--target-total-rps` and `--min-per-agent-rps` to guide pacing, understanding the service-time dependency.
+- With `N` agents, per-agent pacing interval `Δ = 1/λ` and average service time `S`, achieved per-agent throughput is approximately `1 / (S + Δ)`, so aggregate RPS is approximately `N / (S + Δ)`.
+- This benchmark reports achieved RPS. Use `--target-total-rps` and `--min-per-agent-rps` to guide pacing, understanding the service-time dependency.
 
 ## Installation
 
