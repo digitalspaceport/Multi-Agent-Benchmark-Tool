@@ -51,7 +51,7 @@ tmp/
 data/
 
 # Benchmark outputs
-mabt.json
+mabt_benchmark_results.json
 
 # Misc exports
 export*

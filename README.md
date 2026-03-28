@@ -13,7 +13,7 @@ A lightweight, asynchronous benchmark to emulate multiple autonomous “Hermes-s
   - Optional follow-up assistant request after tool outputs (common agent pattern)
   - Optional multimodal user inputs (image URLs)
 - Robustness:
-  - Usage-based token counts during streaming when supported (vllm tested)
+  - Usage-based token counts during streaming when supported (vLLM tested)
   - Fallback token estimators when not supported
   - Pacing controls with jitter to avoid synchronized spikes
   - Timeouts and limited retries
@@ -33,12 +33,13 @@ Note on pacing and achieved RPS:
 ## Installation
 
 - Python 3.9+
-- `openai` Python SDK
+- openai Python SDK
 
 ```bash
 pip install --upgrade openai
+```
 
-# Streaming usage (optional)
+## Streaming usage (optional)
 
 If your server supports streaming usage:
 - Use `--include-usage` for accurate token counts.
@@ -47,7 +48,7 @@ If your server supports streaming usage:
 ## Quick start
 
 ```bash
-python hermes_benchmark.py \
+python mabt.py \
   --base-url http://localhost:9876/v1 \
   --model qwen2.5-7b-instruct \
   -n 8 \
@@ -59,13 +60,13 @@ python hermes_benchmark.py \
   --include-usage
 ```
 
-This runs 8 concurrent agents against the endpoint, enabling tools on some turns, and issuing a follow-up assistant request when tool calls appear (to emulate agent frameworks). I use nonstandard port 9876 which you can set in the --base-url flag.
+This runs 8 concurrent agents against the endpoint, enabling tools on some turns, and issuing a follow-up assistant request when tool calls appear (to emulate agent frameworks). The example uses port 9876 via `--base-url`.
 
 ## CLI options
 
 - `-n, --agents`: number of concurrent agents (default: 8)
 - `--base-url`: API base URL (default: `http://localhost:9876/v1`)
-- `--model`: model name (default: `qwen2.5-7b-instruct`)
+- `--model`: model name to target; required (no default)
 - `--max-turns`: number of user prompts per agent (default: 15)
 - `--compaction-trigger`: token-estimate threshold for prompt compaction (default: 20000)
 - `--target-total-rps`: soft target for aggregate RPS (default: 3.0)
@@ -87,7 +88,7 @@ This runs 8 concurrent agents against the endpoint, enabling tools on some turns
   - Per-agent TTFT/TPOT/latency
   - “High Quality” agent counts vs. thresholds (configurable in code)
 - JSON artifact:
-  - `mabt_benchmark_results.json` with complete aggregates and per-agent stats
+  - `hermes_benchmark_results.json` with complete aggregates and per-agent stats
 
 ## Notes on tool-calling accuracy
 
@@ -98,9 +99,9 @@ This runs 8 concurrent agents against the endpoint, enabling tools on some turns
 ## Caveats
 
 - If `--include-usage` is not supported by your endpoint, token counts are estimates and TPOT/throughput may be off.
-- The default image URL format follows OpenAI Chat Completions multimodal conventions; to disable omit `--enable-images` if your server/model is text-only.
+- The default image URL format follows OpenAI Chat Completions multimodal conventions; omit `--enable-images` if your server/model is text‑only.
 - The benchmark measures achieved RPS (completed requests per wall time); actual pacing depends on service times.
 
 ## License
 
-MIT - see `LICENSE`.
+MIT — see `LICENSE`.
