@@ -628,10 +628,13 @@ async def main():
         "agents": successful
     }
 
-    with open("mabt_benchmark_results.json", "w") as f:
+    timestamp_for_filename = timestamp.replace(":", "-").replace(" ", "_")
+    results_filename = f"mabt_benchmark_results_{timestamp_for_filename}.json"
+
+    with open(results_filename, "w") as f:
         json.dump(result_data, f, indent=2)
 
-    print("\nDetailed results saved to mabt_benchmark_results.json")
+    print(f"\nDetailed results saved to {results_filename}")
 
 
 if __name__ == "__main__":
